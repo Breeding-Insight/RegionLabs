@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regionlab-internal"
+version = "0.1.0"
+description = "Internal image annotation and dataset preparation workbench"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "A.J. Ackerman" }]
+dependencies = ["streamlit>=1.60,<2", "opencv-python-headless>=4.8", "numpy>=1.24", "pillow>=10"]
+
+[project.optional-dependencies]
+dev = ["pytest", "toml"]
+notebook = ["ipykernel", "matplotlib", "pandas"]
+assist = ["torch>=2.4", "transformers>=5.0", "safetensors"]
+
+[project.scripts]
+regionlab = "regionlab.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["regionlab*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+regionlab = ["app/*.py", "app/app_pages/*.py", "app/assets/*.svg", "app/.streamlit/config.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/regionlab"]

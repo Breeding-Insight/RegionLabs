@@ -1,0 +1,62 @@
+# Model weights (see docs/weights.md). Both checkpoints are committed via Git
+# LFS -- RF-DETR (weights/rf_detr_marker.pth, mandatory, fetched on every
+# clone) and BiRefNet (weights/birefnet_leaf.pth, optional, excluded from the
+# default clone/fetch by .lfsconfig so it's opt-in). Git LFS runs alongside
+# Hugging Face auto-fetch as a second delivery channel for collaborators (e.g.
+# USDA) who cannot reach huggingface.co.
+# `weights/*` + a negation, not a bare `weights/`, because gitignore can't
+# re-include a file whose parent directory is itself excluded.
+*.pth
+*.pt
+*.pkl
+*.onnx
+weights/*
+!weights/rf_detr_marker.pth
+!weights/birefnet_leaf.pth
+
+# Pipeline run outputs
+mats_outputs/
+streamlit_outputs/
+leaf_morpho_results.csv
+leaf_morpho_failures.csv
+
+# Python build / cache
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS / editor junk
+.DS_Store
+.vscode/
+.idea/
+
+# AI-assistant instructions.
+# Public and committed: AGENTS.md (the source of truth, read by Codex, Cursor,
+# Copilot, ...) plus CLAUDE.md and GEMINI.md (thin files that import it for
+# Claude Code and Gemini CLI, which don't read AGENTS.md on their own), so a
+# fresh clone arrives with agent onboarding already in place.
+# Private and never shipped: *.local.md working notes, which load alongside the
+# public files for whoever created them, and the local tool directories.
+CLAUDE.local.md
+AGENTS.local.md
+.claude/
+.agents/
+
+# RegionLab projects and internal datasets
+projects/
+sam3/
+*.sqlite3
+*.sqlite3-journal
+# Inherited local build output is reference-only.
+legacy/build/
+legacy/src/*.egg-info/
+legacy/weights/
